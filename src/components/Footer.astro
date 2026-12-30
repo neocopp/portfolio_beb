@@ -1,0 +1,103 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-copy">
+        <h2 class="footer-title">Давайте работать вместе</h2>
+        <p class="footer-desc">
+          Открыт к интересным задачам, продуктовым командам и новым проектам.
+        </p>
+      </div>
+
+      <div class="footer-actions">
+        <a
+          href="https://t.me/Neocropp"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          telegram
+        </a>
+        <a href="mailto:bebikdaniil80@gmail.com" class="btn btn-secondary">
+          e-mail
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="mailto:bebikdaniil80@gmail.com" class="footer-contact">
+        bebikdaniil80@gmail.com
+      </a>
+      <a
+        href="https://t.me/Neocropp"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-contact"
+      >
+        @neocropp
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: clamp(48px, 7vw, 88px) clamp(32px, 5vw, 48px);
+    margin-top: auto;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vw, 56px);
+  }
+
+  .footer-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .footer-title {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .footer-desc {
+    font-size: clamp(15px, 1.5vw, 17px);
+    color: var(--text-muted);
+    max-width: 44ch;
+  }
+
+  .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-faint);
+  }
+
+  .footer-contact {
+    transition: color 150ms ease;
+  }
+
+  .footer-contact:hover {
+    color: var(--text);
+  }
+</style>

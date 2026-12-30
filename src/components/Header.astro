@@ -1,0 +1,66 @@
+---
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/' || currentPath === '';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="На главную">BEB</a>
+
+    <nav class="header-nav" aria-label="Навигация">
+      {!isHome && (
+        <a href="/" class="nav-link">портфолио</a>
+      )}
+      <a
+        href="https://t.me/Neocropp"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-link"
+      >
+        telegram
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(243, 242, 238, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .brand {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .nav-link {
+    font-size: 15px;
+    color: var(--text-muted);
+    transition: color 150ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+  }
+</style>

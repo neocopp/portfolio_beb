@@ -1,0 +1,262 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+import avatarImg from '../assets/avatar.png';
+import clearledgerCover from '../assets/clearledger/Case1-Cover.png';
+import generateBotCover from '../assets/generate-bot/Cover.png';
+import roomlyCover from '../assets/roomly/Cover.png';
+
+const ndaProjects = [
+  {
+    company: 'Персона Клиник',
+    tag: 'Web · Личный кабинет · Лояльность',
+    description:
+      'Редизайн сайта крупной сети клиник с нуля, проектирование личного кабинета пациента с медицинскими данными и системы лояльности.',
+  },
+  {
+    company: 'Трансстройбанк',
+    tag: 'Fintech · Web',
+    description:
+      'Проектирование интерактивной карты банков и отделений с валютной конвертацией для покупки.',
+  },
+  {
+    company: 'Цирк Кудзинова',
+    tag: 'Web · E-commerce',
+    description:
+      'Дизайн сайта для одного из крупнейших цирков в РФ с фокусом на афишу и покупку билетов.',
+  },
+];
+---
+
+<BaseLayout title="Данил — Product & UX/UI Designer">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="avatar-wrap">
+        <Image
+          src={avatarImg}
+          alt="Данил"
+          width={160}
+          height={160}
+          loading="eager"
+          fetchpriority="high"
+          class="avatar"
+        />
+      </div>
+
+      <h1 class="hero-title">Привет, я Product и UX/UI дизайнер</h1>
+
+      <p class="hero-lead">
+        Более 3 лет проектирую интерфейсы цифровых продуктов, B2B-сервисов и мобильных приложений.
+        Погружаюсь в бизнес-логику, работаю с воронками и метриками, довожу сложные сценарии до
+        понятного интерфейса.
+      </p>
+
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>открыт к предложениям</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="container">
+      <div class="block-head">
+        <h2 class="block-title">Портфолио</h2>
+      </div>
+
+      <div class="projects-grid">
+        <ProjectCard
+          title="Generate Bot"
+          tag="Product · A/B-тесты"
+          description="Оптимизация воронки, монетизации и повторных покупок в Telegram-боте для обработки фото."
+          href="/generate-bot"
+          image={generateBotCover}
+          priority
+        />
+        <ProjectCard
+          title="ClearLedger"
+          tag="B2B Fintech"
+          description="Сервис автоматической сверки выплат платёжных провайдеров с банковскими зачислениями."
+          href="/clearledger"
+          image={clearledgerCover}
+          priority
+        />
+        <ProjectCard
+          title="Roomly"
+          tag="Mobile App"
+          description="Мобильное приложение для учёта совместных трат и автоматического расчёта долгов в группах."
+          href="/roomly"
+          image={roomlyCover}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="nda-section" id="commercial">
+    <div class="container">
+      <div class="block-head">
+        <h2 class="block-title">Коммерческий опыт</h2>
+        <span class="nda-badge">🔒 NDA · покажу макеты на созвоне</span>
+      </div>
+
+      <div class="nda-list">
+        {ndaProjects.map((item) => (
+          <article class="nda-row">
+            <div class="nda-left">
+              <h3 class="nda-company">{item.company}</h3>
+              <span class="nda-tag">{item.tag}</span>
+            </div>
+            <p class="nda-desc">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 64px);
+  }
+
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .avatar-wrap {
+    width: 84px;
+    height: 84px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+  }
+
+  .avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 4.4vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    max-width: 24ch;
+  }
+
+  .hero-lead {
+    font-size: clamp(16px, 1.6vw, 18px);
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    flex-shrink: 0;
+  }
+
+  .portfolio {
+    padding-block: clamp(24px, 4vw, 48px) clamp(56px, 8vw, 96px);
+  }
+
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(24px, 3vw, 36px);
+  }
+
+  .block-title {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .nda-section {
+    padding-block: clamp(48px, 7vw, 80px);
+    border-top: 1px solid var(--border);
+  }
+
+  .nda-badge {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .nda-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nda-row {
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    gap: clamp(12px, 3vw, 40px);
+    padding-block: 22px;
+    border-top: 1px solid var(--border);
+    align-items: baseline;
+  }
+
+  .nda-row:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nda-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nda-company {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .nda-tag {
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  .nda-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 768px) {
+    .nda-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+</style>

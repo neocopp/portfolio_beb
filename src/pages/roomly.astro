@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseSection from '../components/CaseSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+import img1 from '../assets/roomly/1.png';
+import img2 from '../assets/roomly/2.png';
+import img3 from '../assets/roomly/3.png';
+import img4 from '../assets/roomly/4.png';
+import img5 from '../assets/roomly/5.png';
+import img6 from '../assets/roomly/6.png';
+import img7 from '../assets/roomly/7.png';
+import img8 from '../assets/roomly/8.png';
+import img9 from '../assets/roomly/9.png';
+
+import generateBotCover from '../assets/generate-bot/Cover.png';
+import clearledgerCover from '../assets/clearledger/Case1-Cover.png';
+---
+
+<BaseLayout
+  title="Roomly — Данил"
+  description="Мобильное приложение для учёта совместных расходов и автоматического расчёта долгов в группах."
+>
+  <CaseSection number="01" label="О проекте" title="Roomly" isHero>
+    <Fragment slot="text">
+      <p>
+        Мобильное приложение для учёта общих трат в поездках, квартире и компаниях друзей. Решает
+        главные боли совместных расходов: обязательную регистрацию всех участников, неловкие
+        напоминания о долгах, ручной пересчёт неравных долей и потерянные договорённости в чатах.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img1} alt="Roomly — обзор мобильного приложения" loading="eager" fetchpriority="high" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="02" label="Исследование и задача" title="Сбор информации и постановка задачи">
+    <Fragment slot="text">
+      <p>
+        Изучил отзывы пользователей на профильных форумах, в App Store и Google Play. Главная задача
+        — максимально ускорить добавление траты и убрать барьер входа, позволив участникам
+        присоединяться к группе по ссылке без обязательной регистрации.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img2} alt="Сбор информации и боли пользователей Roomly" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="03" label="Конкурентный анализ" title="Специализированные сервисы и альтернативы">
+    <Fragment slot="text">
+      <p>
+        Разобрал как профильные приложения для деления чеков, так и реальные «подручные»
+        альтернативы: банковские переводы, таблицы, заметки, калькулятор и групповые чаты.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img3} alt="Конкурентный анализ Roomly" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="04" label="Гипотезы и сценарий" title="Три проверяемые гипотезы">
+    <Fragment slot="text">
+      <ul>
+        <li>Гостевой вход по ссылке без регистрации снижает отвал при приглашении друзей.</li>
+        <li>Импорт операции из истории банка в 1 тап ускоряет ввод расхода.</li>
+        <li>Прикрепление фото чека снимает вопросы и споры при самопроверке долга.</li>
+      </ul>
+    </Fragment>
+
+    <div class="case-img-stack">
+      <div class="case-img"><Image src={img4} alt="Гипотезы Roomly" loading="lazy" /></div>
+      <div class="case-img"><Image src={img5} alt="Пользовательский сценарий Roomly" loading="lazy" /></div>
+    </div>
+  </CaseSection>
+
+  <CaseSection number="05" label="Дизайн" title="Ключевые мобильные сценарии">
+    <Fragment slot="text">
+      <p>
+        Спроектировал основные флоу: двухшаговое добавление расхода (быстрое равное деление по
+        умолчанию и гибкая настройка долей), выбор банковской операции, экран групп с цветовым
+        кодированием баланса («Вы должны» / «Вам должны» / «Долгов нет») и мягкий онбординг с
+        гостевым режимом.
+      </p>
+    </Fragment>
+
+    <div class="case-img-stack">
+      <div class="case-img"><Image src={img6} alt="Экран добавления расхода" loading="lazy" /></div>
+      <div class="case-img"><Image src={img7} alt="Выбор банковской операции" loading="lazy" /></div>
+      <div class="case-img"><Image src={img8} alt="Экран групп и балансов" loading="lazy" /></div>
+      <div class="case-img"><Image src={img9} alt="Стартовый экран и приглашение в группу" loading="lazy" /></div>
+    </div>
+  </CaseSection>
+
+  <section class="other-projects">
+    <div class="container">
+      <h2 class="other-projects-title">Другие работы</h2>
+      <div class="projects-grid">
+        <ProjectCard
+          title="Generate Bot"
+          tag="Product · A/B-тесты"
+          description="Оптимизация воронки, монетизации и повторных покупок в Telegram-боте."
+          href="/generate-bot"
+          image={generateBotCover}
+        />
+        <ProjectCard
+          title="ClearLedger"
+          tag="B2B Fintech"
+          description="Сервис автоматической сверки выплат платёжных провайдеров с банком."
+          href="/clearledger"
+          image={clearledgerCover}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

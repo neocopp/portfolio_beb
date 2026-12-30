@@ -1,0 +1,183 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseSection from '../components/CaseSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+import img1 from '../assets/clearledger/Case1-1.png';
+import img2 from '../assets/clearledger/Case1-2.png';
+import img3 from '../assets/clearledger/Case1-3.png';
+import img4 from '../assets/clearledger/Case1-4.png';
+import img5 from '../assets/clearledger/Case1-5.png';
+import img6 from '../assets/clearledger/Case1-6.png';
+import img7 from '../assets/clearledger/Case1-7.png';
+import img8 from '../assets/clearledger/Case1-8.png';
+import img9_1 from '../assets/clearledger/Case1-9-1.png';
+import img9_2 from '../assets/clearledger/Case1-9-2.png';
+import img10_1 from '../assets/clearledger/Case1-10-1.png';
+import img10_2 from '../assets/clearledger/Case1-10-2.png';
+import img11_1 from '../assets/clearledger/Case1-11-1.png';
+import img11_2 from '../assets/clearledger/Case1-11-2.png';
+import img12_1 from '../assets/clearledger/Case1-12-1.png';
+import img12_2 from '../assets/clearledger/Case1-12-2.png';
+
+import generateBotCover from '../assets/generate-bot/Cover.png';
+import roomlyCover from '../assets/roomly/Cover.png';
+---
+
+<BaseLayout
+  title="ClearLedger — Данил"
+  description="B2B-финтех-сервис для автоматической сверки выплат платёжных провайдеров с банковскими зачислениями."
+>
+  <CaseSection number="01" label="О проекте" title="ClearLedger" isHero>
+    <Fragment slot="text">
+      <p>
+        B2B-финтех-сервис для автоматической сверки выплат платёжных провайдеров с фактическими
+        зачислениями в банк. Помогает финансовым специалистам отслеживать ожидаемые поступления,
+        находить и решать расхождения, а затем закрывать отчётные периоды.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img1} alt="ClearLedger — главный экран сверки" loading="eager" fetchpriority="high" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="02" label="Сбор информации" title="Боли пользователей и поведение">
+    <Fragment slot="text">
+      <p>
+        Чтобы понять реальные боли финансовых специалистов, я изучил обсуждения на профильных
+        форумах и сообществах, выделив ключевые узкие места в ежедневном процессе сверки выплат.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img2} alt="Сбор информации и боли пользователей" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="03" label="Цели и проблемы" title="Почему ручная сверка ломается">
+    <Fragment slot="text">
+      <p>
+        В текущем процессе специалисты вручную выгружают CSV-отчёты провайдеров и банковские
+        выписки, сводя их в Excel или Google Sheets. Это создаёт разрозненные форматы,
+        преждевременные сверки, отсутствие истории решений (audit trail) и непрозрачные причины
+        расхождений.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img3} alt="Цели и проблемы текущего процесса" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="04" label="Конкурентный анализ" title="Что уже есть на рынке">
+    <Fragment slot="text">
+      <p>
+        Сравнил решения PayoutWatch, ExplainMyNumbers и локальные таблицы. Выделил важные паттерны:
+        сопоставление сумм бок о бок, понятное объяснение совпадений, группировка однотипных
+        расхождений и архивная история закрытых периодов.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img4} alt="Конкурентный анализ ClearLedger" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="05" label="Гипотезы и сценарий" title="Job Story и метрики проверки">
+    <Fragment slot="text">
+      <p>
+        Сформировал сквозной пользовательский сценарий и три ключевые гипотезы. Критерии оценки:
+        сокращение времени закрытия сверки, уменьшение числа лишних действий и точность определения
+        причины расхождения.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img5} alt="Гипотезы и пользовательский сценарий" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="06" label="Вайрфреймы" title="Проектирование экранов">
+    <Fragment slot="text">
+      <p>
+        На основе сценария были собраны вайрфреймы ключевых экранов: структура сервиса, переходы
+        между разделами, состав данных в таблицах и расположение основных действий.
+      </p>
+    </Fragment>
+
+    <div class="case-img-stack">
+      <div class="case-img">
+        <Image src={img6} alt="Вайрфреймы ClearLedger" loading="lazy" />
+      </div>
+      <div class="case-img">
+        <Image src={img7} alt="Структура экранов и навигации" loading="lazy" />
+      </div>
+    </div>
+  </CaseSection>
+
+  <CaseSection number="07" label="Компоненты" title="UI-кит и система статусов">
+    <Fragment slot="text">
+      <p>
+        Собрал базовую библиотеку компонентов для плотного B2B-интерфейса: цвета и статусы сверки,
+        типографика для табличных цифр, карточки метрик, фильтры, кнопки и поля ввода.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img8} alt="UI-кит и компоненты ClearLedger" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="08" label="Дизайн" title="Финальные экраны продукта">
+    <Fragment slot="text">
+      <p>
+        Ключевые экраны: Дашборд, Выплаты, Расхождения (с массовыми действиями и прикреплением
+        подтверждающих документов), боковая панель «Детали операции» без потери контекста таблицы и
+        раздел Отчёты с экспортом в PDF/XLSX.
+      </p>
+    </Fragment>
+
+    <div class="case-img-stack">
+      <div class="case-img-grid">
+        <div class="case-img"><Image src={img9_1} alt="ClearLedger — Дашборд" loading="lazy" /></div>
+        <div class="case-img"><Image src={img9_2} alt="ClearLedger — Выплаты" loading="lazy" /></div>
+      </div>
+      <div class="case-img-grid">
+        <div class="case-img"><Image src={img10_1} alt="ClearLedger — Расхождения" loading="lazy" /></div>
+        <div class="case-img"><Image src={img10_2} alt="ClearLedger — Модальное окно решения" loading="lazy" /></div>
+      </div>
+      <div class="case-img-grid">
+        <div class="case-img"><Image src={img11_1} alt="ClearLedger — Детали операции" loading="lazy" /></div>
+        <div class="case-img"><Image src={img11_2} alt="ClearLedger — Контекстная панель" loading="lazy" /></div>
+      </div>
+      <div class="case-img-grid">
+        <div class="case-img"><Image src={img12_1} alt="ClearLedger — Отчёты и периоды" loading="lazy" /></div>
+        <div class="case-img"><Image src={img12_2} alt="ClearLedger — Экспорт отчётов" loading="lazy" /></div>
+      </div>
+    </div>
+  </CaseSection>
+
+  <section class="other-projects">
+    <div class="container">
+      <h2 class="other-projects-title">Другие работы</h2>
+      <div class="projects-grid">
+        <ProjectCard
+          title="Generate Bot"
+          tag="Product · A/B-тесты"
+          description="Оптимизация воронки, монетизации и повторных покупок в Telegram-боте."
+          href="/generate-bot"
+          image={generateBotCover}
+        />
+        <ProjectCard
+          title="Roomly"
+          tag="Mobile App"
+          description="Мобильное приложение для учёта совместных трат и расчёта долгов."
+          href="/roomly"
+          image={roomlyCover}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

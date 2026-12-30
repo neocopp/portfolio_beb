@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseSection from '../components/CaseSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+import img1 from '../assets/generate-bot/1.png';
+import img2 from '../assets/generate-bot/2.png';
+import img3 from '../assets/generate-bot/3.png';
+import img4 from '../assets/generate-bot/4.png';
+import img5 from '../assets/generate-bot/5.png';
+import img6 from '../assets/generate-bot/6.png';
+import img7 from '../assets/generate-bot/7.png';
+import new1 from '../assets/generate-bot/new/1.png';
+import new2 from '../assets/generate-bot/new/2.png';
+import new3 from '../assets/generate-bot/new/3.png';
+import new4 from '../assets/generate-bot/new/4.png';
+
+import clearledgerCover from '../assets/clearledger/Case1-Cover.png';
+import roomlyCover from '../assets/roomly/Cover.png';
+---
+
+<BaseLayout
+  title="Generate Bot — Данил"
+  description="Оптимизация воронки и рост конверсии в оплату в Telegram-боте на основе аналитики и A/B-тестов."
+>
+  <CaseSection number="01" label="О проекте" title="Generate Bot" isHero>
+    <Fragment slot="text">
+      <p>
+        Telegram-бот для сценарной обработки фотографий с бесплатным стартовым лимитом и
+        монетизацией через внутренние кредиты. Фокус моей работы — анализ реальной воронки,
+        гипотезы роста и повышение конверсии в оплату.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img1} alt="Generate Bot — профиль Telegram-бота" loading="eager" fetchpriority="high" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="02" label="Контекст" title="Проблема после запуска">
+    <Fragment slot="text">
+      <p>
+        Техническая стабильность генераций была решена — 99,4% запустивших обработку успешно
+        получали результат. Однако данные аналитики показали резкий отвал до старта, после первого
+        результата и на этапе создания оплаты.
+      </p>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection number="03" label="Задача" title="Цель работы">
+    <Fragment slot="text">
+      <p>
+        После первого запуска ключевой задачей стало повысить конверсию в оплату и повторное
+        использование бота, опираясь на фактические логи событий, а не на догадки.
+      </p>
+    </Fragment>
+  </CaseSection>
+
+  <CaseSection number="04" label="Первый анализ" title="Разбор воронки первого потока">
+    <Fragment slot="text">
+      <p>
+        Из 251 запуска бота 155 пользователей дошли до готового результата, 50 столкнулись с
+        нехваткой кредитов, 17 создали платёж и только 5 (2,0%) завершили оплату.
+      </p>
+    </Fragment>
+
+    <div class="case-img-stack">
+      <div class="case-img">
+        <Image src={img2} alt="Таблица событий воронки" loading="lazy" />
+      </div>
+      <div class="case-img">
+        <Image src={img3} alt="Визуализация отвала на этапах воронки" loading="lazy" />
+      </div>
+    </div>
+  </CaseSection>
+
+  <CaseSection number="05" label="Проблемы и гипотезы" title="Почему пользователи отваливались">
+    <Fragment slot="text">
+      <p>
+        На основе выгрузки событий сформулировал поведенческие гипотезы для каждой точки потери:
+        отсутствие понятного первого шага, резкий обрыв при нулевом балансе и брошенные инвойсы без
+        напоминания.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img4} alt="Проблемы и гипотезы по этапам воронки" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="06" label="Оценка гипотез" title="Приоритизация по влиянию и затратам">
+    <Fragment slot="text">
+      <p>
+        Оценил 4 ключевые гипотезы по ожидаемому влиянию на выручку и сложности реализации со
+        стороны разработки, чтобы в первую очередь выкатить быстрые и измеримые изменения.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img5} alt="Матрица оценки гипотез" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <CaseSection number="07" label="Тестирование гипотез" title="A/B-тест по чётности user ID">
+    <Fragment slot="text">
+      <p>
+        Разделили поток на контрольную группу A (чётные ID) и тестовую B (нечётные ID). В тесте
+        внедрили мягкий триггер пополнения при остатке 2 генераций и цепочку напоминаний о
+        неоплаченном счёте через 10 и 30 минут.
+      </p>
+    </Fragment>
+
+    <div class="case-img-stack">
+      <div class="case-img">
+        <Image src={img6} alt="Схема A/B-тестирования" loading="lazy" />
+      </div>
+      <div class="case-img-grid">
+        <div class="case-img"><Image src={new1} alt="Интерфейс бота — сценарий 1" loading="lazy" /></div>
+        <div class="case-img"><Image src={new2} alt="Интерфейс бота — сценарий 2" loading="lazy" /></div>
+        <div class="case-img"><Image src={new3} alt="Интерфейс бота — сценарий 3" loading="lazy" /></div>
+        <div class="case-img"><Image src={new4} alt="Интерфейс бота — сценарий 4" loading="lazy" /></div>
+      </div>
+    </div>
+  </CaseSection>
+
+  <CaseSection number="08" label="Результаты" title="Рост конверсии и повторных покупок">
+    <Fragment slot="text">
+      <p>
+        Внедрённые изменения дали ощутимый прирост конверсии по основной воронке и увеличили долю
+        повторных покупок, напрямую повлияв на LTV и итоговую выручку бота.
+      </p>
+    </Fragment>
+
+    <div class="case-img">
+      <Image src={img7} alt="Итоговые результаты A/B-теста" loading="lazy" />
+    </div>
+  </CaseSection>
+
+  <section class="other-projects">
+    <div class="container">
+      <h2 class="other-projects-title">Другие работы</h2>
+      <div class="projects-grid">
+        <ProjectCard
+          title="ClearLedger"
+          tag="B2B Fintech"
+          description="Сервис автоматической сверки выплат платёжных провайдеров с банком."
+          href="/clearledger"
+          image={clearledgerCover}
+        />
+        <ProjectCard
+          title="Roomly"
+          tag="Mobile App"
+          description="Мобильное приложение для учёта совместных трат и расчёта долгов."
+          href="/roomly"
+          image={roomlyCover}
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
